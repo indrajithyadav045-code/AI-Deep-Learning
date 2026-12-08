@@ -1,0 +1,23 @@
+# Datasets
+data/
+*.zip
+*.7z
+
+# Model weights and generated outputs
+checkpoints/
+*.pt
+*.pth
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
