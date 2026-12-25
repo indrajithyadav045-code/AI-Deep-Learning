@@ -6,6 +6,7 @@ import urllib.request
 from dataclasses import dataclass, field
 
 import guardrails
+from classifier import Classifier
 import rag
 
 OFF_TOPIC_SCORE = 0.15  # below this the question is treated as outside the remit
@@ -36,6 +37,7 @@ class Reply:
 class Assistant:
     def __init__(self):
         self.index = rag.Index()
+        self.classifier = Classifier(self.index.embed)
 
     def count(self, text: str) -> int:
         """Estimated tokens, using the tokenizer that ships with the embedding model."""
@@ -45,6 +47,11 @@ class Assistant:
         blocked = guardrails.check(question)
         if blocked:
             return Reply(*blocked)  # stopped before any model call: zero tokens
+        label = self.classifier.blocked_label(question)
+        if label == "off_topic":
+            return Reply(label, OFF_TOPIC_REPLY)
+        if label:  # reuse the matching rule's reply
+            return Reply(label, next(reply for name, _, reply in guardrails.RULES if name == label))
         hits = self.index.search(question)
         best = hits[0][0]
         if best < OFF_TOPIC_SCORE:
