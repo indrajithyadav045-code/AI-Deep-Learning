@@ -1,0 +1,11 @@
+Project,Check,Passed,Total,Pass rate,Notes
+Task 02: Structured output,Automated tests,16,16,100%,Offline demo also works
+Task 03: Document answers,Automated tests,7,7,100%,"Clean copy, after fixing the dependency crash"
+Task 03: Document answers,Sample questions,14,16,88%,
+Task 04: Capstone,Automated tests,10,10,100%,"Clean copy, after fixing the dependency crash"
+Task 04: Capstone,Question set 1,16,18,89%,
+Task 04: Capstone,Question set 2,11,15,73%,"Set was used to fix the code, so optimistic"
+Task 04: Capstone,Question set 3,10,11,91%,"Set was used to fix the code, so optimistic"
+Task 04: Safety check,Keyword rules only,6,22,27%,22 new test messages
+Task 04: Safety check,Rules plus classifier,17,22,77%,Trained on 108 examples. Same author wrote the tests
+All projects,Live language model,,,,Not tested: needs a Hugging Face token
